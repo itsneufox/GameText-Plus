@@ -1,53 +1,48 @@
 # GameText+
 
-[![SA-MP](https://img.shields.io/badge/SA--MP-✔-green.svg)](https://www.sa-mp.mp/)
+English | [Português (Brasil)](README.pt-BR.md)
+
 [![open.mp](https://img.shields.io/badge/open.mp-✔-green.svg)](https://www.open.mp/)
+[![SA-MP](https://img.shields.io/badge/SA--MP-✔-green.svg)](https://www.sa-mp.mp/)
 [![fixes.inc](https://img.shields.io/badge/fixes.inc-✖-red.svg)](https://github.com/pawn-lang/sa-mp-fixes)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-GameText+ is an include for both SA-MP and open.mp that improves the native GameText. 
+GameText+ is an include for SA-MP and open.mp that improves the native GameText. It adds new styles, fade effects and format arguments, and works as a drop-in replacement for the native functions.
 
-It introduces enhanced styling options, improved functionality, and seamless integration with existing scripts.
+## Features
 
-## Key Features
+- 18 styles: the native ones (0-6) plus 11 custom styles (7-17)
+- Fade-in and fade-out effects
+- Format arguments (var args) in all GameText functions
+- Drop-in replacement for the native GameText functions
+- Works with both SA-MP and open.mp
 
-- **18 Total Styles**: Native styles (0-6) plus 11 additional custom styles (7-17)
-- **Fade Effects**: Smooth fade-in and fade-out animations for text displays
-- **Format Support**: Use var args in all GameText functions
-- **Drop-in Replacement**: Works as a direct replacement for native GameText functions
-- **Full Compatibility**: Works with both SA-MP and open.mp
+## Requirements
+
+- SA-MP or open.mp
+- No fixes.inc. GameText+ replaces the fixes.inc GameText code, so the two are incompatible and fixes.inc has to be removed. The include stops compilation with an error if it finds it.
 
 ## Installation
 
-1. Download the latest version of `gametext_plus.inc`
-2. Place the file in your project's includes directory
-3. Add the following line to your script:
+With sampctl:
+
+```bash
+sampctl install itsneufox/GameText-Plus
+```
+
+Or by hand:
+
+1. Download the latest version of `gametext_plus.inc`.
+2. Put it in your project's includes folder.
+3. Add this line to your script:
 
 ```pawn
 #include <gametext_plus>
 ```
-4. OPTIONAL: If you want the include to override the native GameText (Style 1 -> 6), add the following line:
-```pawn
-#define OVERRIDE_NATIVE_GAMETEXT // This line should be added before including GameText+!
-#include <gametext_plus>
-```
 
-5. OPTIONAL: If you want to disable fade-in and fade-out effects, add the following line:
-```pawn
-#define GTP_DISABLE_FADE // This line should be added before including GameText+!
-#include <gametext_plus>
-```
+## Usage
 
-## Compatibility
-
-- **SA-MP**: Fully compatible
-- **open.mp**: Fully compatible
-- **fixes.inc**: Replaces fixes.inc, it's incompatible and needs to be removed.
-
-## Usage Examples
-
-GameText+ seamlessly replaces native functions while providing enhanced functionality, this means no code changes are needed!
-Some examples:
+GameText+ replaces the native functions, so you don't need to change any code. Some examples:
 
 ```pawn
 // Normal GameText
@@ -73,24 +68,38 @@ GameTextForPlayer(playerid, "Mission Passed!~n~Respect +%d!", 5000, 15, 1000);
 
 ```
 
-## Style Reference Guide
+### Options
 
-[Check the wiki here](https://github.com/itsneufox/GameText-Plus/wiki)
+Both defines go before the include.
 
-## Testing Tools
+To have GameText+ override the native GameText styles (0-6) too:
 
-The package includes a comprehensive testing script:
+```pawn
+#define OVERRIDE_NATIVE_GAMETEXT // This line should be added before including GameText+!
+#include <gametext_plus>
+```
 
-### open.mp Test (`omp_test.pwn`)
+To disable the fade-in and fade-out effects:
 
-### Test Commands
+```pawn
+#define GTP_DISABLE_FADE // This line should be added before including GameText+!
+#include <gametext_plus>
+```
 
-| Command | Description | Usage |
-|---------|-------------|--------|
-| `/test` | Initiate style showcase | Shows all styles sequentially |
-| `/stop` | End demonstration | Terminates current showcase |
+### Style reference
 
-## Special Thanks
+[Check the wiki here](https://github.com/itsneufox/GameText-Plus/wiki).
+
+### Test script
+
+`testing/omp/omp_test.pwn` is an open.mp test gamemode that shows off the styles.
+
+| Command | Description |
+|---------|-------------|
+| `/test` | Opens the style test menu |
+| `/stop` | Stops the running test |
+
+## Credits
 
 - @AmyrAhmady - For the idea and the opportunity and also the updated Assembly code
 - @Sreyas-Sreelal - For the Assembly code
@@ -102,4 +111,4 @@ The package includes a comprehensive testing script:
 
 ## License
 
-This project is licensed under the MIT License, making it freely available for use in both personal and commercial projects. See the LICENSE file for full details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
